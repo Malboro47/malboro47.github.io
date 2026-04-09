@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>@deinname</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: monospace;
+}
+
+body {
+  height: 100vh;
+  background: radial-gradient(circle at top, #111, #000);
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+body::before {
+  content: "";
+  position: absolute;
+  width: 500px;
+  height: 500px;
+  background: purple;
+  filter: blur(200px);
+  opacity: 0.2;
+  animation: move 10s infinite alternate;
+}
+
+@keyframes move {
+  from { transform: translate(-100px, -100px); }
+  to { transform: translate(100px, 100px); }
+}
+
+.card {
+  position: relative;
+  padding: 40px;
+  width: 300px;
+  text-align: center;
+  background: rgba(20,20,20,0.7);
+  border-radius: 20px;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255,255,255,0.1);
+  box-shadow: 0 0 40px rgba(255,255,255,0.05);
+}
+
+h1 {
+  font-size: 28px;
+  margin-bottom: 10px;
+  text-shadow: 0 0 10px white;
+}
+
+p {
+  font-size: 14px;
+  opacity: 0.6;
+  margin-bottom: 25px;
+}
+
+.link {
+  display: block;
+  padding: 12px;
+  margin: 10px 0;
+  border-radius: 12px;
+  background: rgba(255,255,255,0.05);
+  text-decoration: none;
+  color: white;
+  transition: 0.2s;
+  border: 1px solid transparent;
+}
+
+.link:hover {
+  background: rgba(255,255,255,0.1);
+  border: 1px solid white;
+  transform: scale(1.03);
+}
+
+.glitch {
+  position: relative;
+}
+
+.glitch::before,
+.glitch::after {
+  content: attr(data-text);
+  position: absolute;
+  left: 0;
+}
+
+.glitch::before {
+  color: red;
+  animation: glitch 1s infinite;
+}
+
+.glitch::after {
+  color: blue;
+  animation: glitch 1s infinite reverse;
+}
+
+@keyframes glitch {
+  0% { transform: translate(0); }
+  20% { transform: translate(-2px,2px); }
+  40% { transform: translate(-2px,-2px); }
+  60% { transform: translate(2px,2px); }
+  80% { transform: translate(2px,-2px); }
+  100% { transform: translate(0); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <h1 class="glitch" data-text="@deinname">@deinname</h1>
+  <p>deine bio hier...</p>
+
+  <a href="#" class="link">Instagram</a>
+  <a href="#" class="link">TikTok</a>
+  <a href="#" class="link">Discord</a>
+</div>
+
+</body>
+</html>
